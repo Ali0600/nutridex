@@ -78,20 +78,3 @@ Analytics uses `@vercel/analytics` + `@vercel/speed-insights`. Enable both in th
 
 NutriDex is general education, not medical advice. Talk to a clinician before changing
 your diet, especially if you take medication or manage a health condition.
-
-## Experience Gained
-
-- Built a content-in-git nutrition site on **Next.js 16 (App Router) + React 19 + TypeScript**: zod-checked JSON/MDX
-  served as static pages, a versioned **JSON API** (`/api/v1`) for a future iOS app, and a backend-free symptom quiz scored in pure TypeScript (Vitest-tested).
-- Checked all **147 citations** against the Europe PMC API, fixed 1 id that pointed at an unrelated paper plus **16 fabricated
-  author attributions**, then locked it in with an offline CI gate (committed cache) and a scheduled retraction re-check, each proven to fail on bad input.
-- Made the content model police itself: `content:validate` fails the build on 3 kinds of error (uncited claim, dangling tag,
-  missing safety section), and a `ulScope` type discriminator makes a wrong retinol-limit warning on beta-carotene foods impossible to express.
-- Built 2 keyless data pipelines: per-100g nutrients from **USDA FoodData Central** for the ranking pages, and a Europe PMC
-  research tool (ranks studies by evidence level) feeding a weekly agent that drafts cited blog posts as review PRs ([docs/auto-blog.md](docs/auto-blog.md)).
-- Applied SEO and monetization end to end: per-route metadata, dynamic sitemap and robots, schema.org JSON-LD per page type,
-  per-item OpenGraph images, and 1 env-overridable affiliate link builder with a site-wide FTC disclosure page and `rel="sponsored nofollow"` links.
-- Stood up CI/CD with branch-protection gating (5 checks per PR: lint, typecheck, content validation, tests, build; a security
-  Action plus weekly re-scan; Vercel deploys only green commits) and dogfooded that scanner, filing 7 upstream issues ([report](docs/preflight-dogfood-report.md)).
-- Hardened delivery: an uptime monitor pings `/api/v1/health` every 15 minutes and auto-files/closes an outage issue, Lighthouse CI
-  hard-gates accessibility and SEO on every PR, Playwright covers 3 critical journeys (search, quiz, compare), and Vitest contract-tests the API.
